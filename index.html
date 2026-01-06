@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kids OCR Reader</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for Icons (Material Symbols) -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+</head>
+
+<body>
+    <main id="app">
+        <!-- Camera Viewfinder -->
+        <video id="camera-feed" autoplay playsinline muted></video>
+
+        <!-- Hidden Canvas for Capture -->
+        <canvas id="capture-canvas" style="display: none;"></canvas>
+
+        <!-- Controls Layer -->
+        <div id="controls">
+            <!-- Loading Indicator -->
+            <div id="loader" class="hidden">
+                <span class="material-symbols-rounded spin">sync</span>
+            </div>
+
+            <!-- 1. Start Camera Button (Initial State) -->
+            <button id="btn-camera" class="action-btn">
+                <span class="material-symbols-rounded">photo_camera</span>
+            </button>
+
+            <!-- 2. Shutter Button (Camera Active) -->
+            <button id="btn-shutter" class="action-btn hidden">
+                <span class="material-symbols-rounded">camera</span>
+            </button>
+
+            <!-- 3. Play Button (Text Ready) -->
+            <button id="btn-play" class="action-btn hidden">
+                <span class="material-symbols-rounded">play_arrow</span>
+            </button>
+
+            <!-- 4. Stop Button (Reading) -->
+            <button id="btn-stop" class="action-btn hidden">
+                <span class="material-symbols-rounded">stop</span>
+            </button>
+
+            <!-- Result/Status Message (Optional, kept minimal/hidden for kids) -->
+            <div id="status-message" class="hidden"></div>
+        </div>
+    </main>
+
+    <!-- Configuration (API Key placeholder) -->
+    <!-- Note: In a real deploy, keys should be handled more securely or via backend proxy. -->
+    <script src="js/conf.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
